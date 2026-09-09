@@ -85,8 +85,9 @@
     <h2>2. Signing in with Google</h2>
     <p>
       To administer your Firebase projects, FireDash asks you to sign in with Google. It requests
-      narrow, per-service permissions rather than blanket access to your Google Cloud account.
-      Every permission it can ask for is listed below.
+      narrow, per-service permissions for core features. A broader Google Cloud permission is
+      requested separately only when you deliberately use a feature for which Google provides no
+      narrower owner-access permission. Every permission it can ask for is listed below.
     </p>
 
     <table>
@@ -99,6 +100,7 @@
       <tr><td><code>auth/firebase.messaging</code></td><td>Sending a push message you compose, to a target you enter</td></tr>
       <tr><td><code>auth/analytics.readonly</code></td><td>Reading the Google Analytics property linked to your project</td></tr>
       <tr><td><code>auth/monitoring.read</code></td><td>Reading usage counts — Firestore operations, egress, function errors and sign-ins — for the Usage screen and for usage alerts</td></tr>
+      <tr><td><code>auth/cloud-platform</code></td><td>Requested only when you open Cloud Functions, SQL Connect or App Distribution, or publish a Remote Config change. These Google APIs provide no narrower owner-access OAuth scope for those operations.</td></tr>
     </table>
 
     <p>
@@ -107,9 +109,11 @@
 
     <p>
       FireDash requests the narrowest permissions available for each feature wherever Google
-      provides service-specific scopes. Some Firebase and Google Cloud APIs may still require
-      broader access than their feature names suggest, so FireDash describes each permission
-      clearly in the consent flow and keeps high-impact actions behind explicit user actions.
+      provides service-specific scopes. <code>auth/cloud-platform</code> is never requested at
+      initial sign-in: FireDash explains why it is needed and shows a separate Google consent
+      prompt immediately before a user-initiated Cloud Functions, SQL Connect, App Distribution,
+      or Remote Config publishing operation. FireDash keeps high-impact actions behind explicit
+      user actions.
     </p>
 
     <p>
